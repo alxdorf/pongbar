@@ -1,0 +1,179 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>pongbar — rounded bar ping-pong indicator</title>
+<link rel="stylesheet" href="../assets/pongbar-3x.css">
+<link rel="stylesheet" href="../assets/pongbar-2x.css">
+<style>
+  :root {
+    --bg: #121417;
+    --panel: #1e1f22;
+    --line: #2a2e34;
+    --text: #e8ecf3;
+    --dim: #8e959f;
+    --accent: #6c96ff;
+    --light-bg: #f4f1eb;
+    --light-text: #1f2329;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    background: var(--bg);
+    color: var(--text);
+    font: 15px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  main { max-width: 980px; margin: 0 auto; padding: 40px 24px 72px; }
+  header h1 { margin: 0; font-size: 28px; letter-spacing: -0.02em; font-weight: 650; }
+  header p { margin: 8px 0 0; color: var(--dim); max-width: 760px; }
+  header .brand { display: flex; align-items: center; gap: 14px; }
+  code, .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; }
+  code { background: #1b1e22; border: 1px solid var(--line); border-radius: 5px; padding: 1px 5px; }
+
+  section { margin-top: 34px; }
+  h2 { font-size: 13px; text-transform: uppercase; letter-spacing: 0.08em; color: var(--dim); font-weight: 600; margin: 0 0 12px; }
+  .card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 22px 24px; }
+
+  .hero { display: flex; align-items: center; gap: 30px; flex-wrap: wrap; }
+  .hero .big { --size: 160px; }
+  .hero .meta { color: var(--dim); }
+  .hero .meta b { color: var(--text); font-weight: 600; }
+
+  .sizes { display: flex; align-items: flex-end; gap: 28px; flex-wrap: wrap; }
+  .sizes .item { display: flex; flex-direction: column; align-items: center; gap: 10px; color: var(--dim); font-size: 12px; }
+
+  .compare { display: grid; grid-template-columns: repeat(2, 1fr); gap: 16px; }
+  .compare .card h3 { margin: 0 0 4px; font-size: 15px; font-weight: 600; }
+  .compare .card p { margin: 0 0 16px; color: var(--dim); font-size: 13px; }
+  .compare .row { display: flex; align-items: center; gap: 24px; }
+
+  .chat { max-width: 520px; }
+  .chat .bubble { margin-left: auto; width: fit-content; background: #2a2f37; border: 1px solid #353c46; border-radius: 16px 16px 5px 16px; padding: 9px 14px; font-size: 15px; }
+  .chat .status { display: flex; align-items: center; gap: 12px; margin-top: 16px; font-size: 18px; color: #dce0e6; }
+
+  .light { background: var(--light-bg); color: var(--light-text); border-color: transparent; display: flex; align-items: center; gap: 28px; flex-wrap: wrap; }
+  .light .cap { color: #5c5f66; font-size: 13px; max-width: 460px; }
+  .light .cap b { color: var(--light-text); }
+
+  .webp { display: flex; align-items: center; gap: 18px; color: var(--dim); }
+  .webp img { display: block; }
+
+  .files { width: 100%; border-collapse: collapse; font-size: 13px; }
+  .files td { padding: 7px 10px; border-top: 1px solid var(--line); vertical-align: top; }
+  .files tr:first-child td { border-top: 0; }
+  .files td:first-child { white-space: nowrap; }
+  .files td:last-child { color: var(--dim); }
+  a { color: var(--accent); text-decoration: none; }
+  a:hover { text-decoration: underline; }
+
+  .pause { display: inline-flex; align-items: center; gap: 8px; color: var(--dim); font-size: 13px; cursor: pointer; user-select: none; margin-left: auto; }
+  .pause input { accent-color: var(--accent); }
+  body:has(#pause:checked) .pongbar { animation-play-state: paused; }
+  .headrow { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+  @media (max-width: 720px) { .compare { grid-template-columns: 1fr; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="headrow">
+      <div class="brand">
+        <span class="pongbar pongbar--md" role="img" aria-label="Loading"></span>
+        <h1>pongbar</h1>
+      </div>
+      <label class="pause"><input id="pause" type="checkbox"> pause animation</label>
+    </div>
+    <p>Monochrome activity indicator: a rounded sign with a depth wave, where a small bar bounces inside like a ping-pong ball and always comes home. Seamless loop, no rotation. Pure CSS sprite (or animated WebP), 128 px master frames, 30 fps.</p>
+  </header>
+
+  <section>
+    <h2>3× build — 10 s seamless loop (300 frames)</h2>
+    <div class="card hero">
+      <span class="pongbar big" role="img" aria-label="Loading"></span>
+      <div class="meta">
+        <div><b>10.0 s</b> loop · <b>300</b> frames @ 30 fps · authored 30 s cycle time-lapsed ×3</div>
+        <div>1.8 s ramp · 3 depth waves (2.93 s each) · 0.8 s soft landing → the bar returns home and rests</div>
+        <div>seam: bar at home on both sides · loop step ≈ 0.1× a normal frame step · no jump</div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Sizes</h2>
+    <div class="card sizes">
+      <div class="item"><span class="pongbar pongbar--sm" role="img" aria-label="Loading"></span>sm · 24</div>
+      <div class="item"><span class="pongbar" style="--size:32px" role="img" aria-label="Loading"></span>32</div>
+      <div class="item"><span class="pongbar pongbar--md" role="img" aria-label="Loading"></span>md · 40</div>
+      <div class="item"><span class="pongbar pongbar--lg" role="img" aria-label="Loading"></span>lg · 56</div>
+      <div class="item"><span class="pongbar pongbar--xl" role="img" aria-label="Loading"></span>xl · 96</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Builds</h2>
+    <div class="compare">
+      <div class="card">
+        <h3>3× · 10 s loop</h3>
+        <p><code>.pongbar</code> (default) or <code>.pongbar--3x</code> — 300 frames, 30 × 10 sprite</p>
+        <div class="row">
+          <span class="pongbar pongbar--md" role="img" aria-label="Loading"></span>
+          <span class="pongbar pongbar--xl" role="img" aria-label="Loading"></span>
+        </div>
+      </div>
+      <div class="card">
+        <h3>2× · 15 s loop</h3>
+        <p><code>.pongbar.pongbar--2x</code> — 450 frames, 30 × 15 sprite</p>
+        <div class="row">
+          <span class="pongbar pongbar--2x pongbar--md" role="img" aria-label="Loading"></span>
+          <span class="pongbar pongbar--2x pongbar--xl" role="img" aria-label="Loading"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>In context — chat status</h2>
+    <div class="card chat">
+      <div class="bubble">When will the collapse of the singularity occur?</div>
+      <div class="status">
+        <span class="pongbar pongbar--md" role="img" aria-label="Loading"></span>
+        <span>Surf it</span>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Tint mode — light background</h2>
+    <div class="card light">
+      <span class="pongbar pongbar--tint pongbar--lg" style="--color:#1F2329" role="img" aria-label="Loading"></span>
+      <div class="cap"><b>Same sprite used as an alpha mask.</b> Add <code>pongbar--tint</code> and set <code>--color</code>, e.g. <code>#1F2329</code> on <code>#F4F1EB</code>. Works for any foreground/background pair.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Animated WebP (drop-in image)</h2>
+    <div class="card webp">
+      <img src="../assets/pongbar-3x.webp" width="48" height="48" alt="Loading">
+      <img src="../assets/pongbar-2x.webp" width="48" height="48" alt="Loading">
+      <div><code>&lt;img src="assets/pongbar-3x.webp" width="40" height="40" alt="Loading"&gt;</code><br>lossless WebP with alpha, exact 10.0 s / 15.0 s loop.</div>
+    </div>
+  </section>
+
+  <section>
+    <h2>Package</h2>
+    <div class="card">
+      <table class="files">
+        <tr><td><a href="../assets/pongbar.json">assets/pongbar.json</a></td><td>metadata: builds, timings, sprite grids, colors, usage</td></tr>
+        <tr><td><a href="../assets/pongbar-3x.css">assets/pongbar-3x.css</a></td><td>3× build (default) — 10 s loop, sprite 30 × 10</td></tr>
+        <tr><td><a href="../assets/pongbar-2x.css">assets/pongbar-2x.css</a></td><td>2× build — 15 s loop, sprite 30 × 15</td></tr>
+        <tr><td>assets/*-sheet.webp / *.png</td><td>sprite sheets (128 px cells, RGBA #E8ECF3 + alpha)</td></tr>
+        <tr><td>assets/pongbar-*.webp</td><td>animated WebP (lossless, alpha), 128 px</td></tr>
+        <tr><td>assets/preview-*.gif</td><td>GIF previews for README</td></tr>
+      </table>
+    </div>
+  </section>
+</main>
+</body>
+</html>

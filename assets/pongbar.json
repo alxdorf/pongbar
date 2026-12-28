@@ -1,0 +1,105 @@
+{
+  "name": "pongbar",
+  "title": "pongbar — rounded-bar ping-pong activity indicator",
+  "version": "1.0.0",
+  "description": "Seamless looping monochrome activity indicator: a depth wave in a rounded sign with a bar bouncing inside like a ping-pong ball, then a soft landing. No rotation. Ships as CSS sprite, animated WebP and GIF preview, with JSON metadata.",
+  "monochrome": true,
+  "rotation": false,
+  "colors": {
+    "foreground": "#E8ECF3",
+    "background_dark": "#1E1F22",
+    "page_dark": "#121417",
+    "tint_example_light": {
+      "foreground": "#1F2329",
+      "background": "#F4F1EB"
+    }
+  },
+  "frame": {
+    "master_px": 128,
+    "fps": 30,
+    "format": "RGBA, RGB #E8ECF3 + alpha, transparent background"
+  },
+  "authored_cycle": {
+    "source": "Grasshopper definition (Rhino), segment Time 116.78 .. 146.78 s, PointCycles=3",
+    "frames": 900,
+    "cycle_s": 30.0,
+    "structure": {
+      "depth_ramp_in_s": 1.8,
+      "depth_ramp_in": "s 8 -> 0",
+      "depth_waves": 3,
+      "depth_wave_s": 8.8,
+      "depth_wave": "s = 12 * (1 - cos(2*pi*ph)), s in [0..24] (hole / shell depth)",
+      "depth_ramp_out_s": 1.8,
+      "shelf_tail_blend_s": 2.4,
+      "shelf_tail_blend": "u > 0.92: bar eases back to its home position and rests",
+      "physics": "bar 17x4 bounces inside the moving 40x40 opening, restitution 0.82, vmax 30"
+    },
+    "seam": "frame 899 -> 0: bar identical, shell s = 7.99 -> 8.00 (pixel-identical loop)"
+  },
+  "builds": {
+    "3x": {
+      "speed": 3,
+      "duration_s": 10.0,
+      "frames": 300,
+      "sampling": "every 3rd authored frame (0,3,...,897)",
+      "loop_seam_mean_abs_diff_0_255": 0.7161,
+      "typical_frame_step_mean_abs_diff_0_255": 7.5959,
+      "seam_vs_frame_step": 0.094,
+      "seam_note": "bar sits at its home position in both the last and the first frame; the loop step is about 0.1x a normal frame step (no jump)",
+      "css": "pongbar-3x.css",
+      "class": "pongbar",
+      "modifier_class": "pongbar--3x",
+      "sheet": {
+        "file": "pongbar-3x-sheet.webp",
+        "png": "pongbar-3x-sheet.png",
+        "cols": 30,
+        "rows": 10,
+        "cell_px": 128,
+        "width": 3840,
+        "height": 1280
+      },
+      "animated_webp": "pongbar-3x.webp",
+      "preview_gif": "preview-3x.gif",
+      "preview_gif_note": "GIF timing granularity is 1/100 s: 30 ms/frame -> 9.0 s (preview only)"
+    },
+    "2x": {
+      "speed": 2,
+      "duration_s": 15.0,
+      "frames": 450,
+      "sampling": "every 2nd authored frame (0,2,...,898)",
+      "loop_seam_mean_abs_diff_0_255": 0.6292,
+      "typical_frame_step_mean_abs_diff_0_255": 5.1759,
+      "seam_vs_frame_step": 0.122,
+      "seam_note": "bar sits at its home position in both the last and the first frame; the loop step is about 0.1x a normal frame step (no jump)",
+      "css": "pongbar-2x.css",
+      "class": "pongbar pongbar--2x",
+      "modifier_class": "pongbar--2x",
+      "sheet": {
+        "file": "pongbar-2x-sheet.webp",
+        "png": "pongbar-2x-sheet.png",
+        "cols": 30,
+        "rows": 15,
+        "cell_px": 128,
+        "width": 3840,
+        "height": 1920
+      },
+      "animated_webp": "pongbar-2x.webp",
+      "preview_gif": "preview-2x.gif",
+      "preview_gif_note": "GIF timing granularity is 1/100 s: 30 ms/frame -> 13.5 s (preview only)"
+    }
+  },
+  "usage": {
+    "css": "assets/pongbar-3x.css",
+    "html": "<span class=\"pongbar pongbar--md\" role=\"img\" aria-label=\"Loading\"></span>",
+    "html_2x": "<span class=\"pongbar pongbar--2x pongbar--md\" role=\"img\" aria-label=\"Loading\"></span>",
+    "html_tint": "<span class=\"pongbar pongbar--tint\" style=\"--color:#1F2329;--size:40px\" role=\"img\" aria-label=\"Loading\"></span>",
+    "image": "<img src=\"assets/pongbar-3x.webp\" width=\"40\" height=\"40\" alt=\"Loading\">",
+    "sizes": {
+      "sm": "24px",
+      "md": "40px",
+      "lg": "56px",
+      "xl": "96px"
+    },
+    "custom_size": "set --size on the element, e.g. style=\"--size:32px\""
+  }
+}

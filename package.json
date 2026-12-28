@@ -1,0 +1,25 @@
+{
+  "name": "pongbar",
+  "version": "1.0.0",
+  "description": "Monochrome activity indicator: a rounded sign with a depth wave and a small bar bouncing inside like a ping-pong ball. Seamless looping animation (no rotation) as a pure CSS sprite / animated WebP, with 3x (10 s) and 2x (15 s) builds.",
+  "license": "MIT",
+  "files": [
+    "assets",
+    "demo",
+    "tools",
+    "README.md",
+    "LICENSE"
+  ],
+  "style": "assets/pongbar-3x.css",
+  "keywords": [
+    "indicator",
+    "activity-indicator",
+    "spinner",
+    "css-animation",
+    "sprite",
+    "animated-webp",
+    "monochrome",
+    "ping-pong",
+    "rounded-bar"
+  ]
+}
