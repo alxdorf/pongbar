@@ -7,6 +7,8 @@ inside like a ping-pong ball and always comes home. Seamless looping, **no rotat
 
 *`preview-3x.gif` — 3× build, 10 s loop (GIF preview runs at 30 ms/frame ≈ 9 s; use CSS/WebP for exact 10 s)*
 
+**Live demo:** https://alxdorf.github.io/pongbar/demo/ · **Repo:** https://github.com/alxdorf/pongbar
+
 - **No rotation**, monotone `#E8ECF3` on transparent background (designed for `#1E1F22` / `#121417`).
 - **Seamless loop**: the bar returns to its home position and rests before the loop restarts;
   in the authored 30 s cycle the last frame is pixel-identical to the first, and in the accelerated
